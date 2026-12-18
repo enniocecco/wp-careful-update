@@ -83,7 +83,7 @@ The backup comes first, and it is read back: every table must be in the dump, th
 | [`backup.py`](careful_update/backup.py) | make the backup, prove it, put one plugin back |
 | [`plan.py`](careful_update/plan.py), [`config.py`](careful_update/config.py) | which updates to leave alone, and the settings |
 | [`wordpress.py`](careful_update/wordpress.py), [`probe.php`](careful_update/probe.php) | the only contact with WordPress, through WP-CLI |
-| [`test_updates.py`](tests/integration/test_updates.py) | the broken updates, each written as a one-line change to a small plugin |
+| [`test_updates.py`](tests/integration/test_updates.py) | the broken updates, each written as a small change to a demo plugin |
 
 Some choices:
 

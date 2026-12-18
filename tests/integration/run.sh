@@ -12,4 +12,4 @@ trap 'compose down --volumes --rmi local >/dev/null 2>&1' EXIT
 
 compose up --build --wait --quiet-pull
 compose exec -T --user www-data --workdir /tool site \
-    python3 -B -m tests.integration.test_updates --verbose "$@"
+    python3 -u -B -m tests.integration.test_updates --verbose "$@"
