@@ -1,0 +1,40 @@
+name: tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  unit:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m unittest discover -s tests/unit -t .
+
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: pipx run ruff==0.17.8 check .
+      - run: shellcheck tests/integration/run.sh
+      - run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+
+  # The real thing: WordPress in Docker, broken updates on purpose.
+  wordpress:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      matrix:
+        wp_cli: [cli-3, cli-2.12]
+    steps:
+      - uses: actions/checkout@v7
+      - run: tests/integration/run.sh
+        env:
+          WP_CLI: ${{ matrix.wp_cli }}
